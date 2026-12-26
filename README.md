@@ -1,110 +1,34 @@
-# Cat Breed Detector using EfficientNetV2-S
+# Cat Breed Detector
 
-An interactive **cat breed classification web application** built with **Streamlit** and powered by a **fine-tuned EfficientNetV2-S deep learning model**.
-This project demonstrates the end-to-end process of **computer vision inference**, from model development to real-time deployment as a public web application.
+Upload a cat photo or paste an image link, and the app returns its three most likely breeds out of 20.
 
-**Live Demo:**
-[Cat Breed Detector Web Application](https://cat-breed-detector.streamlit.app/)
+Try it: [cat-breed-detector.streamlit.app](https://cat-breed-detector.streamlit.app/)
 
-### Features
+## Results
 
-* Upload a cat image **from local file**
-* Paste an **image URL** for instant prediction
-* Predict **Top-3 cat breeds** with confidence scores
-* Clean, modern, and user-friendly UI
-* Deployed publicly using **Streamlit Community Cloud**
+Tested on 1,080 photos the model had not seen:
 
-### Model Overview
+| Measure | Score |
+|---|---|
+| Correct breed on the first guess | 75.3% |
+| Correct breed in the top three | 94.0% |
+| Average F-score | 75.2% |
 
-* **Architecture:** EfficientNetV2-S
-* **Framework:** PyTorch
-* **Technique:** Transfer Learning & Fine-Tuning
-* **Task:** Multi-class image classification (cat breeds)
-* **Output:** Top-3 predicted breeds with probabilities
+![One sample per breed with the true and predicted label](assets/cat-prediction.png)
 
-The trained model is hosted externally on **Hugging Face Hub** and automatically downloaded when the app runs.
+Green labels are correct, red labels are wrong. The most common mistake is calling a Maine Coon a Norwegian Forest cat. Turkish Van and Turkish Angora also get mixed up, and mixed breeds such as Domestic Long Hair are hard.
 
-### Model Development (Google Colab)
+## How it was made
 
-The complete **model training and experimentation pipeline** was developed using **Python in Google Colab**, including:
+We fine-tuned EfficientNetV2-S in PyTorch with image augmentation. Training and evaluation are in the [Colab notebook](https://colab.research.google.com/drive/1AwfTfBSdPDQI-DJv8l1m9WIJxmTJP5YQ). The model file is stored on Hugging Face and downloaded when the app starts.
 
-* Data loading and preprocessing
-* Image augmentation
-* Transfer learning with EfficientNetV2-S
-* Model training and validation
-* Performance evaluation
-* Model saving for deployment
-
-**Google Colab Notebook (Modeling & Training):**
-[Cat Breed Classification with CNN](https://colab.research.google.com/drive/1AwfTfBSdPDQI-DJv8l1m9WIJxmTJP5YQ)
-
-This notebook demonstrates the **machine learning workflow behind the deployed model**, complementing the Streamlit inference application.
-
-### How It Works
-
-1. User uploads an image or pastes an image URL
-2. Image is preprocessed (resize, normalization)
-3. Image is passed through the EfficientNetV2-S model
-4. The app displays the **Top-3 most likely cat breeds**
-
-### Model Performance by Breed
-
-The grid below demonstrates the model's predictions across **all 20 supported cat breeds**. One random sample was selected for each class to verify the model's capability.
-
-![Sample Predictions](assets/cat-prediction.png)
-
-*Figure: Qualitative evaluation showing representative samples for each breed. Green labels indicate correct predictions. Red labels indicate misclassifications, which highlight specific challenges:*
-* ***Visual Similarity:** The model confuses breeds with similar morphology, such as **Maine Coon vs. Norwegian Forest** and **Turkish Van vs. Turkish Angora**.*
-* ***Ambiguity:** For mixed breeds like **Domestic Long Hair**, the model may struggle with non-standard features, resulting in low-confidence incorrect predictions (e.g., <40%).*
-
-### Tech Stack
-
-* **Python**
-* **PyTorch**
-* **Torchvision**
-* **Streamlit**
-* **Pillow**
-* **NumPy**
-* **Hugging Face Hub** (model hosting)
-* **Google Colab** (model training & experimentation)
-
-### Project Structure
-
-```
-cat-breed-detector/
-│
-├── app.py              # Streamlit application (inference)
-├── requirements.txt    # Dependencies
-└── README.md           # Project documentation
-```
-
-### Run Locally
+## Run it
 
 ```bash
 pip install -r requirements.txt
 streamlit run app.py
 ```
 
-### Deployment
+## Team
 
-This app is deployed using **Streamlit Community Cloud** and can be accessed publicly:
-
-[https://cat-breed-detector.streamlit.app/](https://cat-breed-detector.streamlit.app/)
-
-### Notes
-
-* Predictions depend on image quality and visual clarity
-* The model focuses on visual features and may confuse visually similar breeds
-
-### Author
-
-- Nabiel Alfallah Herdiana  
-- Rasyid Abdurrahman  
-- Yaafi Ferdian Syahputra  
-- Farhan Alkarimi
-
----
-
-If you find this project interesting, feel free to give it a star⭐!
-
----
+Nabiel Alfallah Herdiana, Rasyid Abdurrahman, Yaafi Ferdian Syahputra, and Farhan Alkarimi
